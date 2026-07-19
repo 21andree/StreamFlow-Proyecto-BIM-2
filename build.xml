@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- You may freely edit this file. See commented blocks below for -->
+<!-- some examples of how to customize the build. -->
+<!-- (If you delete it and reopen the project it will be recreated.) -->
+<!-- By default, only the Clean and Build commands use this build script. -->
+<!-- Commands such as Run, Debug, and Test only use this build script if -->
+<!-- the Compile on Save feature is turned off for the project. -->
+<!-- You can turn off the Compile on Save (or Deploy on Save) setting -->
+<!-- in the project's Project Properties dialog box.-->
+<project name="StreamFlow" default="default" basedir=".">
+    <description>Builds, tests, and runs the project StreamFlow.</description>
+    <import file="nbproject/build-impl.xml"/>
+
+    <!-- Las pruebas son JUnit 5 (Jupiter). La tarea <junit> clásica de la
+         plantilla de NetBeans solo soporta JUnit 4, así que este target
+         reemplaza al "test" generado y ejecuta la JUnit Platform
+         (console standalone) sobre las clases de test compiladas. -->
+    <target name="test" depends="init,compile-test" description="Ejecuta las pruebas JUnit 5.">
+        <path id="junit5.classpath">
+            <pathelement path="${run.test.classpath}"/>
+        </path>
+        <java jar="lib/junit-platform-console-standalone-1.10.5.jar"
+              fork="true" failonerror="true">
+            <arg value="execute"/>
+            <arg value="--class-path"/>
+            <arg pathref="junit5.classpath"/>
+            <arg value="--scan-class-path"/>
+            <arg value="--details=tree"/>
+            <arg value="--disable-ansi-colors"/>
+            <arg value="--reports-dir"/>
+            <arg value="${build.test.results.dir}"/>
+        </java>
+    </target>
+</project>

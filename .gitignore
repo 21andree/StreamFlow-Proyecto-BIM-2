@@ -1,0 +1,24 @@
+# ===== Ant (carpetas generadas por el build) =====
+build/
+dist/
+
+# ===== Base de datos SQLite (no se versiona, se genera sola) =====
+*.db
+*.db-journal
+
+# ===== Archivos del IDE NetBeans =====
+nbproject/private/
+nbactions.xml
+/nb-configuration.xml
+
+# ===== Otros IDEs =====
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# ===== Sistema operativo =====
+Thumbs.db
+.DS_Store
